@@ -1,0 +1,14 @@
+.container {
+  /* width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh; */
+  background-color: #1e1e1e;
+  /* margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column; */
+}
+
+.text {
+  margin: 0;
+} 
