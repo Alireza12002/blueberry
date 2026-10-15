@@ -1,16 +1,21 @@
-import './HomePage.css'
-
+import "./HomePage.css";
+import { useNavigate } from "react-router";
 const HomePage = () => {
+const navigate = useNavigate()
+  const handleClick = () => {
+    navigate('/game')
+  }
+
   return (
     <div className="container">
       <p className="text">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Incidunt in
-        architecto esse ipsam exercitationem harum provident autem enim
-        obcaecati. Consectetur, consequatur reiciendis voluptas ut minus numquam
-        sint dolorum vel quam. Aliquam facere saepe maiores porro Ratione
-        atqugnissimos, fugiat ratione hic aliquam saepe quae commodi magni.
+        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده
+        از طراحان گرافیک است چاپگرها و متون بلکه روزنامه و مجله در ستون و
+        سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای
+        متنوع با هدف بهبود ابزارهای کاربردی می باشد کتابهای زیادی در شصت و سه
+        درصد گذشته حال و آینده
       </p>
-      <button className="btn">شروع بازی</button>
+      <button className="btn" onClick={handleClick}>شروع بازی</button>
     </div>
   );
 };
