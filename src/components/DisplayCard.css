@@ -1,0 +1,26 @@
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgb(0 0 0 / 70%);
+}
+
+.modal {
+  width: min(400px, 90%);
+  padding: 24px;
+  border-radius: 16px;
+
+  background: #211b2b;
+  color: white;
+  text-align: center;
+}
+
+.modal button {
+  cursor: pointer;
+}

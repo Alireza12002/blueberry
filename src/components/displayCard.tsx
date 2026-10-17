@@ -1,12 +1,20 @@
+import './DisplayCard.css'
+
 interface props {
   onClose: () => void;
-  card: string;
+  card: {
+    name:string;
+    image:string;
+  };
 }
 const DisplayCard = ({ onClose, card }: props) => {
   return (
-    <div> {card}
-      <div>
-       
+    <div className="modal_backdrop">
+      <div className="modal">
+       <img src={card.image}/>
+
+       <p>{card.name}</p>
+       <button onClick={onClose}>فهمیدم</button>
       </div>
     </div>
   );
