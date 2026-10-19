@@ -1,0 +1,28 @@
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.selection-box {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #aaa;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background-color: white;
+  color: white;
+}
+
+.selection-box.selected {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+.card {
+  cursor: pointer;
+}

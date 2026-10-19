@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import GamePage from './pages/gamePage.tsx'
 import HomePage from './pages/homePage.tsx'
+import Pregame from './pages/pregame.tsx'
 import {
   BrowserRouter,
   Routes,
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path='/pre-game/:senario' element={<Pregame />} />
       <Route path='/game' element={<GamePage />} />
     </Routes>
     </BrowserRouter>
