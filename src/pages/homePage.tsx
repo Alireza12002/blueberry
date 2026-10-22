@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 const HomePage = () => {
 const navigate = useNavigate()
   const handleClick = () => {
-    navigate('/game')
+    navigate('/pre-game/zodiac') //fixed senario for now must change later
   }
 
   return (

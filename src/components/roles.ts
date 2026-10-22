@@ -24,12 +24,16 @@ const zodiac_senario = [
     {id:5, name: "محافظ", image: guard , side:"city"},
     {id:6, name: "اوشن", image: ocean , side:"city"},
     {id:7, name: "تفنگدار", image: gunner , side:"city"},
-    {id:8, name: "تفنگدار حرفه‌ای", image: pro , side:"city"},
+    {id:8, name: "حرفه‌ای", image: pro , side:"city"},
     {id:9, name: "کارآگاه", image: detective , side:"city"},
     {id:10, name: "دکتر", image: doctor , side:"city"},
     {id:11, name: "شهروند", image: citizen , side:"city"},
+    {id:12, name: "شهروند", image: citizen , side:"city"},
+    {id:13, name: "شهروند", image: citizen , side:"city"},
   ];
 
+const zodiac_13 = [1,2,3,4,5,6,7,8,9,10,11,12,13]
+const zodiac_11 = [1,2,3,4,5,6,7,8,9,10,11]
+const zodiac_10 = [1,2,3,4,5,6,7,8,9,10]
 
-
-export { sides, zodiac_senario };
+export { sides, zodiac_senario, zodiac_13, zodiac_11, zodiac_10 };

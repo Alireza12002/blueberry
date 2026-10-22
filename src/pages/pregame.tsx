@@ -1,9 +1,16 @@
-import { useParams } from "react-router";
-import { sides, zodiac_senario } from "../components/roles";
+import { useNavigate, useParams } from "react-router";
+import {
+  sides,
+  zodiac_senario,
+  zodiac_13,
+  zodiac_11,
+  zodiac_10,
+} from "../components/roles";
 import { useState } from "react";
-import './pregame.css'
+import "./pregame.css";
 
 const pregame = () => {
+  const navigate = useNavigate();
   const { senario } = useParams();
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   let roles: { id: number; name: string; image: string; side: string }[] = [];
@@ -24,58 +31,75 @@ const pregame = () => {
     }
   };
 
+  const handleStart = () => {
+    {
+      selectedIds.length !== 0
+        ? navigate("/game", { state: { cards: selectedIds, senario: senario } })
+        : alert("حداقل ۱ نفر انتخاب کنید!");
+    }
+  };
+
   return (
-    <div>
+    <div className="pregame-container">
+      <div className="quick-choose">
+        <p className="quick-header">انتخاب سریع</p>
+        <div className="quick-btn-container">
+          <button
+            className="quick-btn"
+            onClick={() => setSelectedIds(zodiac_10)}
+          >
+            <p className="quick-text">نفره</p> 10
+          </button>
+          <button
+            className="quick-btn"
+            onClick={() => setSelectedIds(zodiac_11)}
+          >
+            <p className="quick-text">نفره</p> 11
+          </button>
+          <button
+            className="quick-btn"
+            onClick={() => setSelectedIds(zodiac_13)}
+          >
+            <p className="quick-text">نفره</p> 13
+          </button>
+        </div>
+      </div>
       {sides.map((side) => (
-        <section key={side.key}>
-          <h2>{side.key}</h2>
-          {roles
-            .filter((role) => role.side === side.key)
-            .map((role) => {
-              const isSelected = selectedIds.includes(role.id);
-              return (
-                <div key={role.name}>
-                  <div
-                    className={`selection-box ${isSelected ? "selected" : ""}`}
-                    onClick={() => toggleCard(role.id)}
-                  >
-                    {isSelected && "✓"}
+        <>
+          <h2 className={`${side.key}`}>{side.title}</h2>
+          <section key={side.key} className="pregame-section">
+            {roles
+              .filter((role) => role.side === side.key)
+              .map((role) => {
+                const isSelected = selectedIds.includes(role.id);
+                return (
+                  <div key={role.name} className="pregame-card-container">
+                    <div
+                      className={`selection-box ${isSelected ? "selected" : ""}`}
+                      onClick={() => toggleCard(role.id)}
+                    >
+                      {isSelected && "✓"}
+                    </div>
+                    <img
+                      src={role.image}
+                      alt={role.name}
+                      className="pregame-card-img"
+                    />
+                    <p className="pregame-card-text">{role.name}</p>
                   </div>
-                  <img src={role.image} alt={role.name} />
-                  <p>{role.name}</p>
-                </div>
-              );
-            })}
-        </section>
+                );
+              })}
+          </section>
+        </>
       ))}
+      <div className="start-container">
+        <div className="counter">{selectedIds.length} :افراد انتخاب شده</div>
+        <button className="start-btn" onClick={handleStart}>
+          شروع
+        </button>
+      </div>
     </div>
   );
 };
 
 export default pregame;
-
-//  {roles.map((role) => (
-//         <div>
-//           <p>مافیا</p>
-//           {role.side === "mafia" && (
-//             <div>
-//               <img src={role.image} />
-//               <p>{role.name}</p>
-//             </div>
-//           )}
-//           <p>شهر</p>
-//           {role.side === "city" && (
-//             <div>
-//               <img src={role.image} />
-//               <p>{role.name}</p>
-//             </div>
-//           )}
-//           <p>مستقل</p>
-//           {role.side === "independent" && (
-//             <div>
-//               <img src={role.image} />
-//               <p>{role.name}</p>
-//             </div>
-//           )}
-//         </div>
-//       ))}

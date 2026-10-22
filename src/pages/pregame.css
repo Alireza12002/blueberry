@@ -1,11 +1,6 @@
-.card-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
 .selection-box {
+  position: absolute;
+  z-index: 10;
   width: 24px;
   height: 24px;
   border: 2px solid #aaa;
@@ -22,7 +17,181 @@
   background-color: #4caf50;
   border-color: #4caf50;
 }
+.mafia {
+  display: block;
+}
 
-.card {
-  cursor: pointer;
+.pregame-container {
+  overflow: hidden;
+  background: #1e1e1e;
+}
+.pregame-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.pregame-card-container {
+  width: 25%;
+  position: relative;
+}
+
+.pregame-card-img {
+  width: 100%;
+  position: relative;
+}
+
+.pregame-card-text {
+  color: azure;
+  text-align: center;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+}
+
+.mafia {
+  background-color: red;
+  color: aliceblue;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+  text-align: right;
+  padding-right: 8px;
+  padding: 8px 1rem;
+}
+
+.city {
+  background-color: #048beb;
+  color: aliceblue;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+  text-align: right;
+  padding-right: 8px;
+  padding: 8px 1rem;
+}
+
+.independent {
+  background-color: rgb(255, 217, 0);
+  color: aliceblue;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
+  text-align: right;
+  padding-right: 8px;
+  padding: 8px 1rem;
+}
+
+/* The quick choose styles */
+.quick-choose {
+  background-color: #fff;
+  margin: 2rem 2rem;
+  padding: 0.5rem;
+  border-radius: 20px;
+}
+.quick-header {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 28px;
+  font-weight: bold;
+}
+.quick-btn-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+}
+.quick-btn {
+  padding:0.5rem 1.5rem;
+  background-color: #048beb;
+  border: 0;
+  border-radius: 8px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 1rem;
+}
+.quick-text {
+  font-size: 1rem;
+  display: inline;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+@media screen and (min-width: 600px){
+  .quick-btn {
+  padding:1rem 2.5rem;
+  background-color: #048beb;
+  border: 0;
+  border-radius: 8px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 1.5rem;
+}
+.quick-text {
+  font-size: 1.5rem;
+  display: inline;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+}
+
+
+.start-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 1rem;
+  background-color: #f4f4f4;
+  border-radius: 8px 8px 0 0;
+}
+
+.counter {
+  margin-bottom: 1rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  
+}
+
+.start-btn {
+  border: 0;
+  background-color: #0ed800;
+  padding: 1rem 3rem;
+  border-radius: 32px;
 }
