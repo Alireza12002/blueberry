@@ -1,14 +1,9 @@
-
-
 import { createPortal } from "react-dom";
 import "./DisplayCard.css";
-
+import { type cardType } from "./types";
 interface Props {
   onClose: () => void;
-  card: {
-    name: string;
-    image: string;
-  };
+  card: cardType;
 }
 
 const DisplayCard = ({ onClose, card }: Props) => {
@@ -21,11 +16,15 @@ const DisplayCard = ({ onClose, card }: Props) => {
         aria-label={card.name}
       >
         <img src={card.image} alt={card.name} />
-        <p>{card.name}</p>
-        <button onClick={onClose}>فهمیدم</button>
+
+        <p className="txt-displayCard">{card.name}</p>
+
+        <button className="btn-displayCard" onClick={onClose}>
+          فهمیدم
+        </button>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 };
 

@@ -40,3 +40,23 @@
 .modal button {
   cursor: pointer;
 }
+
+.btn-displayCard {
+  font-size: 16px;
+  color: aliceblue;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  border: 0;
+  background-color: #0ed800;
+  padding: 1rem 3rem;
+  border-radius: 32px;
+}
+
+.txt-displayCard {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.txt-wrapper-displayCard {
+  display: inline;
+}

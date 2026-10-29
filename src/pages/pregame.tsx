@@ -6,7 +6,7 @@ import {
   zodiac_11,
   zodiac_10,
 } from "../components/roles";
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import "./pregame.css";
 
 const pregame = () => {
@@ -32,13 +32,20 @@ const pregame = () => {
   };
 
   const handleStart = () => {
-    {
-      selectedIds.length !== 0
-        ? navigate("/game", { state: { cards: selectedIds, senario: senario } })
-        : alert("حداقل ۱ نفر انتخاب کنید!");
+    if (selectedIds.length === 0) {
+      alert("حداقل ۱ نفر انتخاب کنید!");
+      return;
     }
-  };
 
+    const selectedCards = roles.filter((role) => selectedIds.includes(role.id));
+
+    navigate("/game", {
+      state: {
+        cards: selectedCards,
+        senario: senario,
+      },
+    });
+  };
   return (
     <div className="pregame-container">
       <div className="quick-choose">
@@ -65,15 +72,15 @@ const pregame = () => {
         </div>
       </div>
       {sides.map((side) => (
-        <>
+        <Fragment key={side.key}>
           <h2 className={`${side.key}`}>{side.title}</h2>
-          <section key={side.key} className="pregame-section">
+          <section className="pregame-section">
             {roles
               .filter((role) => role.side === side.key)
               .map((role) => {
                 const isSelected = selectedIds.includes(role.id);
                 return (
-                  <div key={role.name} className="pregame-card-container">
+                  <div key={role.id} className="pregame-card-container">
                     <div
                       className={`selection-box ${isSelected ? "selected" : ""}`}
                       onClick={() => toggleCard(role.id)}
@@ -90,7 +97,7 @@ const pregame = () => {
                 );
               })}
           </section>
-        </>
+        </Fragment>
       ))}
       <div className="start-container">
         <div className="counter">{selectedIds.length} :افراد انتخاب شده</div>

@@ -1,62 +1,57 @@
-import alcopon from "../assets/alcopon.png";
-import bomber from "../assets/bomber.png";
-import magician from "../assets/magician.png";
-import guard from "../assets/guard.png";
-import ocean from "../assets/ocean.png";
-import gunner from "../assets/gunner.png";
-import pro from "../assets/pro.png";
-import detective from "../assets/detective.png";
-import doctor from "../assets/doctor.png";
-import citizen from "../assets/citizen.png";
-import zodiac from "../assets/zodiac.png";
-
+import { zodiac_senario } from "../components/roles";
 import { useState } from "react";
 import Card from "../components/Card";
 import "./GamePage.css";
 import DisplayCard from "../components/displayCard";
+import { useLocation } from "react-router";
+import shuffleCards from "../components/shuffleCard";
+import {type cardType } from '../components/types'
+// interface Card {
+//   id: number;
+//   name: string;
+//   image: string;
+//   side:string;
+// }
 
 const GamePage = () => {
-  const cardselection = [
-    { name: "آل کاپون", image: alcopon },
-    { name: "بمب‌گذار", image: bomber },
-    { name: "جادوگر", image: magician },
-    { name: "زودیاک", image: zodiac },
-    { name: "محافظ", image: guard },
-    { name: "اوشن", image: ocean },
-    { name: "تفنگدار", image: gunner },
-    { name: "تفنگدار حرفه‌ای", image: pro },
-    { name: "کارآگاه", image: detective },
-    { name: "دکتر", image: doctor },
-    { name: "شهروند", image: citizen },
-  ];
-  const [showCard, setShowCard] = useState(false);
-  const handleClick = () => {
-    setShowCard(true);
+  const location = useLocation();
+
+  const cards: cardType[] = location.state?.cards ?? [];
+  const senario: string = location.state?.senario ?? "";
+
+  let roles: { id: number; name: string; image: string; side: string }[] = [];
+
+  switch (senario) {
+    case "zodiac":
+      roles = zodiac_senario;
+      break;
+
+    default:
+      return <h1>no senario with the given name</h1>;
+  }
+
+
+  const [shuffledCards, setShuffledCards] = useState(() => shuffleCards(cards));
+  const [showingCard, setShowingCard] = useState<cardType | null>(null)
+  const handleClick = (card: cardType) => {
+    setShuffledCards((previousCards) => previousCards.filter((item) => item.id !== card.id))
+    setShowingCard(card)
   };
   return (
     <div className="container-game">
       <div className="card-container">
-        <Card onClick={handleClick}></Card>
-        <Card onClick={handleClick}></Card>
-        <Card onClick={handleClick}></Card>
-        <Card onClick={handleClick}></Card>
-        <Card onClick={handleClick}></Card>
-        <Card onClick={handleClick}></Card>
-        <Card onClick={handleClick}></Card>
-        <Card onClick={handleClick}></Card>
-        <Card onClick={handleClick}></Card>
+        {shuffledCards.map((item) => 
+          <Card key={item.id} onClick={() => handleClick(item)}></Card>
+        )}
       </div>
       <div className="btn-container">
-        {" "}
         <button className="btn-game">پخش مجدد</button>
       </div>
-      {showCard && (
+      {showingCard && (
         <div>
           <DisplayCard
-            onClose={() => setShowCard(false)}
-            card={
-              cardselection[Math.floor(Math.random() * cardselection.length)]
-            }
+            onClose={() => setShowingCard(null)}
+            card={showingCard}
           ></DisplayCard>
         </div>
       )}
