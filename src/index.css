@@ -11,3 +11,29 @@ body,
   width: 100%;
   min-height: 100%;
 }
+
+
+:root {
+  /* Backgrounds */
+  --bg-main: #111318;
+  --bg-card: #1C2029;
+  --bg-elevated: #272C37;
+
+  /* Brand colors */
+  --primary: #8F1D2C;
+  --primary-hover: #C43D4D;
+  --accent: #D6B779;
+
+  /* Text */
+  --text-main: #E8E5DF;
+  --text-muted: #A4A8B2;
+
+  /* Factions */
+  --mafia: #8F1D2C;
+  --city: #3478A8;
+  --independent: #9A7B36;
+
+  /* Borders and effects */
+  --border: #353A46;
+  --overlay: rgb(0 0 0 / 75%);
+}

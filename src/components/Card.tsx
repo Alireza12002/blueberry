@@ -1,4 +1,4 @@
-import a from "../assets/image.png";
+import a from "../assets/image.webp";
 import "./card.css";
 
 interface props {

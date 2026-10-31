@@ -3,7 +3,7 @@
   z-index: 10;
   width: 24px;
   height: 24px;
-  border: 2px solid #aaa;
+  border: 1px solid var(--border);
   border-radius: 5px;
   display: flex;
   justify-content: center;
@@ -23,7 +23,7 @@
 
 .pregame-container {
   overflow: hidden;
-  background: #1e1e1e;
+  background: var(--bg-main);
 }
 .pregame-section {
   width: 100%;
@@ -45,7 +45,7 @@
 }
 
 .pregame-card-text {
-  color: azure;
+  color: var(--text-main);
   text-align: center;
   font-family:
     system-ui,
@@ -62,8 +62,8 @@
 }
 
 .mafia {
-  background-color: red;
-  color: aliceblue;
+  background-color: var(--mafia);
+  color: var(--text-main);
   font-family:
     system-ui,
     -apple-system,
@@ -82,8 +82,8 @@
 }
 
 .city {
-  background-color: #048beb;
-  color: aliceblue;
+  background-color: var(--city);
+  color: var(--text-main);
   font-family:
     system-ui,
     -apple-system,
@@ -102,8 +102,8 @@
 }
 
 .independent {
-  background-color: rgb(255, 217, 0);
-  color: aliceblue;
+  background-color: var(--independent);
+  color: var(--text-main);
   font-family:
     system-ui,
     -apple-system,
@@ -123,54 +123,109 @@
 
 /* The quick choose styles */
 .quick-choose {
-  background-color: #fff;
+  background-color: var(--bg-card);
   margin: 2rem 2rem;
   padding: 0.5rem;
   border-radius: 20px;
 }
 .quick-header {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
   text-align: center;
   margin-bottom: 3rem;
   font-size: 28px;
   font-weight: bold;
+  color: var(--text-main);
 }
 .quick-btn-container {
   display: flex;
   justify-content: space-around;
   align-items: center;
-
 }
 .quick-btn {
-  padding:0.5rem 1.5rem;
-  background-color: #048beb;
+  padding: 0.5rem 1.5rem;
+  background-color: var(--accent);
   border: 0;
+  color: #111318;
   border-radius: 8px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
   font-size: 1rem;
 }
 .quick-text {
   font-size: 1rem;
   display: inline;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
 }
 
-@media screen and (min-width: 600px){
+@media screen and (min-width: 600px) {
   .quick-btn {
-  padding:1rem 2.5rem;
-  background-color: #048beb;
-  border: 0;
-  border-radius: 8px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  font-size: 1.5rem;
+    padding: 1rem 2.5rem;
+    background-color: var(--accent);
+    border: 0;
+    border-radius: 8px;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      "Open Sans",
+      "Helvetica Neue",
+      sans-serif;
+    font-size: 1.5rem;
+  }
+  .quick-text {
+    font-size: 1.5rem;
+    display: inline;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      "Open Sans",
+      "Helvetica Neue",
+      sans-serif;
+  }
 }
-.quick-text {
-  font-size: 1.5rem;
-  display: inline;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-}
-}
-
 
 .start-container {
   display: flex;
@@ -179,19 +234,43 @@
   align-items: center;
   width: 100%;
   padding: 1rem;
-  background-color: #f4f4f4;
+  color: var(--text-main);
+  background-color: var(--bg-card);
   border-radius: 8px 8px 0 0;
 }
 
 .counter {
   margin-bottom: 1rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
 }
 
 .start-btn {
   border: 0;
-  background-color: #0ed800;
+  background-color: var(--primary);
+  color: var(--text-main);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    "Open Sans",
+    "Helvetica Neue",
+    sans-serif;
   padding: 1rem 3rem;
   border-radius: 32px;
 }

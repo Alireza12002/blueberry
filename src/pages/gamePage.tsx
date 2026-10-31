@@ -45,7 +45,8 @@ const GamePage = () => {
         )}
       </div>
       <div className="btn-container">
-        <button className="btn-game">پخش مجدد</button>
+        <button className="btn-backPregame">تغییر افراد</button>
+        <button className="btn-restart">پخش مجدد</button>
       </div>
       {showingCard && (
         <div>
