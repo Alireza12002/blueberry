@@ -1,14 +1,16 @@
-.container {
+.home-container {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: var(--bg-main);
+  background-color: #0f0e0d;
   display: flex;
   flex-direction: column;
-  padding: 4rem;
+  padding: 2rem;
   padding-top: 8rem;
   justify-content: space-around;
   align-items: center;
 }
+
+
 
 .text {
   margin: 0;
