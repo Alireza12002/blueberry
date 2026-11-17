@@ -31,7 +31,7 @@ const ImageSlider = () => {
       <Swiper
         modules={[Navigation, Pagination, Thumbs]}
         navigation
-        pagination={{ clickable: true }}
+        pagination={{ clickable: true, progressbarOpposite: true }}
         thumbs={{
           swiper: thumbsSwiper && !thumbsSwiper.destroyed
             ? thumbsSwiper

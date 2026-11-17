@@ -5,21 +5,28 @@
   display: flex;
   flex-direction: column;
   padding: 2rem;
-  padding-top: 8rem;
-  justify-content: space-around;
+  padding-top: 2rem;
+  justify-content: space-evenly;
   align-items: center;
 }
 
 
 
-.text {
-  margin: 0;
+.home-hero-txt {
+  /* margin: 0; */
   text-align: center;
   color: var(--text-main);
-  font-size: 12px;
+  font-size: 14px;
+}
+
+.btn-wrapper {
+  justify-content: center;
+  align-items: center;
+  display: flex;
 }
 
 .btn {
+  align-items: center;
   border: 0;
   height: 3rem;
   width: 15rem;
