@@ -1,69 +1,48 @@
-
-import { useState } from "react";
-import mobileMain from "../assets/mobile-main.png"
-import mobileSecond from "../assets/mobile-secondary.png"
-import mobileThird from "../assets/mobile-third.png"
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Thumbs } from "swiper/modules";
-import type { Swiper as SwiperClass } from "swiper";
-
+import { useState } from "react";
+import { useNavigate } from "react-router";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/thumbs";
-
 import "./ImageSlider.css";
-
-  const images = [
-   mobileMain,
-   mobileSecond,
-   mobileThird
-  ];
+import images from "./herosenarios";
 
 const ImageSlider = () => {
-  const [thumbsSwiper, setThumbsSwiper] =
-    useState<SwiperClass | null>(null);
-
+  const navigate = useNavigate();
+  const handleClick = () => {
+    navigate("/pre-game/" + images[activeIndex].name);
+  };
+  const [activeIndex, setActivatedIndex] = useState(0);
   return (
     <div className="image-slider">
-
-      {/* Main Slider */}
       <Swiper
         modules={[Navigation, Pagination, Thumbs]}
         navigation
         pagination={{ clickable: true, progressbarOpposite: true }}
-        thumbs={{
-          swiper: thumbsSwiper && !thumbsSwiper.destroyed
-            ? thumbsSwiper
-            : null,
-        }}
         loop={true}
         spaceBetween={10}
+        onSlideChange={(swiper) => setActivatedIndex(swiper.realIndex)}
         className="main-slider"
       >
         {images.map((image, index) => (
-          <SwiperSlide key={image}>
-            <img src={image} alt={`Image ${index + 1}`} />
+          <SwiperSlide key={index}>
+            <img src={image.src} alt={image.title} />
           </SwiperSlide>
         ))}
       </Swiper>
-
-      {/* Thumbnail Slider */}
-      {/* <Swiper
-        modules={[Thumbs]}
-        onSwiper={setThumbsSwiper}
-        watchSlidesProgress
-        spaceBetween={10}
-        slidesPerView={4}
-        className="thumbnail-slider"
-      >
-        {images.map((image, index) => (
-          <SwiperSlide key={image}>
-            <img src={image} alt={`Thumbnail ${index + 1}`} />
-          </SwiperSlide>
-        ))}
-      </Swiper> */}
-
+      <div className="home-hero">
+        <div className="home-hero-txt">
+          <h2 className="home-hero-title">{images[activeIndex].title}</h2>
+          <p className="home-hero-desscription">{images[activeIndex].description}</p>
+        </div>
+        <div className="btn-wrapper">
+          <button className="btn" onClick={handleClick}>
+            شروع پخش نقش
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

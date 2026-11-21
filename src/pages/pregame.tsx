@@ -5,6 +5,10 @@ import {
   zodiac_13,
   zodiac_11,
   zodiac_10,
+  godfather_senario,
+  godfather_12,
+  godfather_10,
+  godfather_9,
 } from "../components/roles";
 import { useState, Fragment } from "react";
 import "./pregame.css";
@@ -18,6 +22,9 @@ const pregame = () => {
   switch (senario) {
     case "zodiac":
       roles = zodiac_senario;
+      break;
+    case "godfather":
+      roles = godfather_senario;
       break;
 
     default:

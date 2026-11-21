@@ -6,12 +6,7 @@ import DisplayCard from "../components/displayCard";
 import { useLocation } from "react-router";
 import shuffleCards from "../components/shuffleCard";
 import {type cardType } from '../components/types'
-// interface Card {
-//   id: number;
-//   name: string;
-//   image: string;
-//   side:string;
-// }
+
 
 const GamePage = () => {
   const location = useLocation();
