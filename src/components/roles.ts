@@ -48,15 +48,15 @@ const godfather_senario = [
   {id:1, name:"پدرخوانده", image:godfather, side:"mafia"},
   {id:2, name:"ساول گودمن", image:saul, side:"mafia"},
   {id:3, name:"ماتادور", image:matador, side:"mafia"},
-  {id:4, name:"کنستانتین", image:constantin, side:"city"},
-  {id:5, name:"دکتر واتسون", image:watson, side:"city"},
-  {id:6, name:"لئون حرفه ای", image:leon, side:"city"},
-  {id:7, name:"همشهری کین", image:cane, side:"city"},
-  {id:8, name:"شهروند", image:citizen2, side:"city"},
+  {id:4, name:"نوستراداموس", image:nosterdamus, side:"independent"},
+  {id:5, name:"کنستانتین", image:constantin, side:"city"},
+  {id:6, name:"دکتر واتسون", image:watson, side:"city"},
+  {id:7, name:"لئون حرفه ای", image:leon, side:"city"},
+  {id:8, name:"همشهری کین", image:cane, side:"city"},
   {id:9, name:"شهروند", image:citizen2, side:"city"},
   {id:10, name:"شهروند", image:citizen2, side:"city"},
   {id:11, name:"شهروند", image:citizen2, side:"city"},
-  {id:12, name:"نوستراداموس", image:nosterdamus, side:"independent"},
+  {id:12, name:"شهروند", image:citizen2, side:"city"},
 ];
 
 const zodiac_13 = [1,2,3,4,5,6,7,8,9,10,11,12,13]

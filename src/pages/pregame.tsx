@@ -13,23 +13,47 @@ import {
 import { useState, Fragment } from "react";
 import "./pregame.css";
 
+
 const pregame = () => {
   const navigate = useNavigate();
   const { senario } = useParams();
+
+  // define the selected cards and what senario being played
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
-  let roles: { id: number; name: string; image: string; side: string }[] = [];
+  let playingsenario: { id: number; name: string; image: string; side: string }[] = [];
+
+  let quickchoose1 = [1];
+  let quickchoose2 = [1];
+  let quickchoose3 = [1];
+  let quicknumber1 = 0;
+  let quicknumber2 = 0;
+  let quicknumber3 = 0;
+
 
   switch (senario) {
     case "zodiac":
-      roles = zodiac_senario;
+      playingsenario = zodiac_senario;
+      quickchoose1 = zodiac_10;
+      quickchoose2 = zodiac_11;
+      quickchoose3 = zodiac_13;
+      quicknumber1 = 10;
+      quicknumber2 = 11;
+      quicknumber3 = 13;
       break;
     case "godfather":
-      roles = godfather_senario;
+      playingsenario = godfather_senario;
+      quickchoose1 = godfather_9;
+      quickchoose2 = godfather_10;
+      quickchoose3 = godfather_12;
+      quicknumber1 = 9;
+      quicknumber2 = 10;
+      quicknumber3 = 12;
       break;
 
     default:
       return <h1>no senario with the given name</h1>;
   }
+
   const toggleCard = (id: number) => {
     {
       setSelectedIds((prev) =>
@@ -39,20 +63,11 @@ const pregame = () => {
   };
 
   const handleStart = () => {
-    if (selectedIds.length === 0) {
-      alert("حداقل ۱ نفر انتخاب کنید!");
-      return;
-    }
+    if (selectedIds.length === 0) {alert("حداقل ۱ نفر انتخاب کنید!");return;}
 
-    const selectedCards = roles.filter((role) => selectedIds.includes(role.id));
+    const selectedCards = playingsenario.filter((role) => selectedIds.includes(role.id));
+    navigate("/game", {state: {cards: selectedCards, senario: senario,},});};
 
-    navigate("/game", {
-      state: {
-        cards: selectedCards,
-        senario: senario,
-      },
-    });
-  };
   return (
     <div className="pregame-container">
       <div className="quick-choose">
@@ -60,21 +75,21 @@ const pregame = () => {
         <div className="quick-btn-container">
           <button
             className="quick-btn"
-            onClick={() => setSelectedIds(zodiac_10)}
+            onClick={() => setSelectedIds(quickchoose1)}
           >
-            <p className="quick-text">نفره</p> 10
+            <p className="quick-text">نفره</p> {quicknumber1}
           </button>
           <button
             className="quick-btn"
-            onClick={() => setSelectedIds(zodiac_11)}
+            onClick={() => setSelectedIds(quickchoose2)}
           >
-            <p className="quick-text">نفره</p> 11
+            <p className="quick-text">نفره</p> {quicknumber2}
           </button>
           <button
             className="quick-btn"
-            onClick={() => setSelectedIds(zodiac_13)}
+            onClick={() => setSelectedIds(quickchoose3)}
           >
-            <p className="quick-text">نفره</p> 13
+            <p className="quick-text">نفره</p> {quicknumber3}
           </button>
         </div>
       </div>
@@ -82,7 +97,7 @@ const pregame = () => {
         <Fragment key={side.key}>
           <h2 className={`${side.key}`}>{side.title}</h2>
           <section className="pregame-section">
-            {roles
+            {playingsenario
               .filter((role) => role.side === side.key)
               .map((role) => {
                 const isSelected = selectedIds.includes(role.id);

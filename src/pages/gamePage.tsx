@@ -1,4 +1,4 @@
-import { zodiac_senario } from "../components/roles";
+import { godfather_senario, zodiac_senario } from "../components/roles";
 import { useState } from "react";
 import Card from "../components/Card";
 import "./GamePage.css";
@@ -20,7 +20,10 @@ const GamePage = () => {
     case "zodiac":
       roles = zodiac_senario;
       break;
-
+    case "godfather":
+      roles = godfather_senario;
+      break;
+      
     default:
       return <h1>no senario with the given name</h1>;
   }
