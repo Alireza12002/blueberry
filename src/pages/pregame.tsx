@@ -9,6 +9,10 @@ import {
   godfather_12,
   godfather_10,
   godfather_9,
+  jack_senario,
+  jack_13,
+  jack_11,
+  jack_9,
 } from "../components/roles";
 import { useState, Fragment } from "react";
 import "./pregame.css";
@@ -48,6 +52,15 @@ const pregame = () => {
       quicknumber1 = 9;
       quicknumber2 = 10;
       quicknumber3 = 12;
+      break;
+    case "jack":
+      playingsenario = jack_senario;
+      quickchoose1 = jack_9;
+      quickchoose2 = jack_11;
+      quickchoose3 = jack_13;
+      quicknumber1 = 9;
+      quicknumber2 = 11;
+      quicknumber3 = 13;
       break;
 
     default:

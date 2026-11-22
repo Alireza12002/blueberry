@@ -1,4 +1,4 @@
-import { godfather_senario, zodiac_senario } from "../components/roles";
+import { godfather_senario, jack_senario, zodiac_senario } from "../components/roles";
 import { useState } from "react";
 import Card from "../components/Card";
 import "./GamePage.css";
@@ -23,7 +23,10 @@ const GamePage = () => {
     case "godfather":
       roles = godfather_senario;
       break;
-      
+    case "jack":
+      roles = jack_senario;
+      break;
+
     default:
       return <h1>no senario with the given name</h1>;
   }
@@ -35,7 +38,7 @@ const GamePage = () => {
     setShuffledCards((previousCards) => previousCards.filter((item) => item.id !== card.id))
     setShowingCard(card)
   };
-  return (
+  return (<div className="wrapper-game">
     <div className="container-game">
       <div className="card-container">
         {shuffledCards.map((item) => 
@@ -54,7 +57,7 @@ const GamePage = () => {
           ></DisplayCard>
         </div>
       )}
-    </div>
+    </div></div>
   );
 };
 

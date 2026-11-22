@@ -5,7 +5,7 @@ import mobileThird from "../assets/mobile-third.png";
 const images = [
   {
     src: mobileMain,
-    title: "سناریو کلاسیک", 
+    title: "سناریو پدرخوانده", 
     name:"godfather",
     description: ` اولین بار توسط دیمیتری دیویدف در سال هشتاد و شش میلادی، به عنوان یک
           تمرین گروهی برای دانشجویان دانشکده روانشناسی دانشگاه دولتی مسکو طراحی
