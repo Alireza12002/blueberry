@@ -1,4 +1,3 @@
-import { godfather_senario, jack_senario, zodiac_senario } from "../components/roles";
 import { useState } from "react";
 import Card from "../components/Card";
 import "./GamePage.css";
@@ -14,17 +13,17 @@ const GamePage = () => {
   const cards: cardType[] = location.state?.cards ?? [];
   const senario: string = location.state?.senario ?? "";
 
-  let roles: { id: number; name: string; image: string; side: string }[] = [];
+  // let roles: { id: number; name: string; image: string; side: string }[] = [];
 
   switch (senario) {
     case "zodiac":
-      roles = zodiac_senario;
+      // roles = zodiac_senario;
       break;
     case "godfather":
-      roles = godfather_senario;
+      // roles = godfather_senario;
       break;
     case "jack":
-      roles = jack_senario;
+      // roles = jack_senario;
       break;
 
     default:

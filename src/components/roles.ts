@@ -22,13 +22,13 @@ import g_watson from "../assets/godfhater/watson.jpg"
 
 import j_cane from "../assets/jack/cane.jpg"
 import j_citizen from "../assets/jack/citizen.png"
-import j_constantin from "../assets/jack/citizen.png"
-import j_godfather from "../assets/jack/citizen.png"
-import j_jack from "../assets/jack/citizen.png"
-import j_leon from "../assets/jack/citizen.png"
-import j_matador from "../assets/jack/citizen.png"
-import j_saul from "../assets/jack/citizen.png"
-import j_watson from "../assets/jack/citizen.png"
+import j_constantin from "../assets/jack/constantine.jpg"
+import j_godfather from "../assets/jack/godfather.jpg"
+import j_jack from "../assets/jack/jack.jpg"
+import j_leon from "../assets/jack/leon.jpg"
+import j_matador from "../assets/jack/matador.jpg"
+import j_saul from "../assets/jack/saul.jpg"
+import j_watson from "../assets/jack/watson.jpg"
 
 const sides = [
   { key: "mafia", title: "مافیا" },
@@ -91,8 +91,8 @@ const jack_senario = [
   {id:13, name:"شهروند", image: j_citizen, side:"city"},
 ];
 
-const jack_9 = [1,2,3,4,5,6,7,8,9,10,11,12,13]
+const jack_9 = [1,2,3,4,5,6,7,8,9]
 const jack_11 = [1,2,3,4,5,6,7,8,9,10,11]
-const jack_13 = [1,2,3,4,5,6,7,8,9,10]
+const jack_13 = [1,2,3,4,5,6,7,8,9,10,11,12,13]
 
 export { sides, zodiac_senario, zodiac_13, zodiac_11, zodiac_10, godfather_senario, godfather_12, godfather_10, godfather_9, jack_senario, jack_9, jack_11, jack_13 };
