@@ -79,7 +79,7 @@ const pregame = () => {
     if (selectedIds.length === 0) {alert("حداقل ۱ نفر انتخاب کنید!");return;}
 
     const selectedCards = playingsenario.filter((role) => selectedIds.includes(role.id));
-    navigate("/game", {state: {cards: selectedCards, senario: senario,},});};
+    navigate("/blueberry/game", {state: {cards: selectedCards, senario: senario,},});};
 
   return (
     <div className="pregame-container">

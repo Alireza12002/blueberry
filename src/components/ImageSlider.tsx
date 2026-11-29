@@ -12,7 +12,7 @@ import images from "./herosenarios";
 const ImageSlider = () => {
   const navigate = useNavigate();
   const handleClick = () => {
-    navigate("/pre-game/" + images[activeIndex].name);
+    navigate("/blueberry/pre-game/" + images[activeIndex].name);
   };
   const [activeIndex, setActivatedIndex] = useState(0);
   return (

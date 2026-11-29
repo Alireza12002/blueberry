@@ -40,7 +40,7 @@ const GamePage = () => {
     setShuffledCards((previousCards) => previousCards.filter((item) => item.id !== card.id))
     setShowingCard(card)
   };
-  const handleChangeRules = () => navigate("/pre-game/" + senario)
+  const handleChangeRules = () => navigate("/blueberry/pre-game/" + senario)
   const handleRestart = () => window.location.reload()
   return (<div className="wrapper-game">
     <div className="container-game">
