@@ -16,9 +16,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path='/pre-game/:senario' element={<Pregame />} />
-      <Route path='/game' element={<GamePage />} />
+      <Route path="/blueberry/" element={<HomePage />} />
+      <Route path='/blueberry/pre-game/:senario' element={<Pregame />} />
+      <Route path='/blueberry/game' element={<GamePage />} />
     </Routes>
     </BrowserRouter>
   </StrictMode>,
