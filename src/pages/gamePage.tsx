@@ -5,14 +5,17 @@ import DisplayCard from "../components/displayCard";
 import { useLocation } from "react-router";
 import shuffleCards from "../components/shuffleCard";
 import {type cardType } from '../components/types'
-
+import { useNavigate } from "react-router";
 
 const GamePage = () => {
+  
   const location = useLocation();
-
+  
   const cards: cardType[] = location.state?.cards ?? [];
   const senario: string = location.state?.senario ?? "";
-
+  
+  const navigate = useNavigate()
+  
   // let roles: { id: number; name: string; image: string; side: string }[] = [];
 
   switch (senario) {
@@ -37,6 +40,8 @@ const GamePage = () => {
     setShuffledCards((previousCards) => previousCards.filter((item) => item.id !== card.id))
     setShowingCard(card)
   };
+  const handleChangeRules = () => navigate("/pre-game/" + senario)
+  const handleRestart = () => window.location.reload()
   return (<div className="wrapper-game">
     <div className="container-game">
       <div className="card-container">
@@ -45,8 +50,8 @@ const GamePage = () => {
         )}
       </div>
       <div className="btn-container">
-        <button className="btn-backPregame">تغییر افراد</button>
-        <button className="btn-restart">پخش مجدد</button>
+        <button className="btn-backPregame" onClick={() => handleChangeRules()}>تغییر افراد</button>
+        <button className="btn-restart" onClick={() => handleRestart()}>پخش مجدد</button>
       </div>
       {showingCard && (
         <div>

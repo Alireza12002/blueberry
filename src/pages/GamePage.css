@@ -1,5 +1,5 @@
 .wrapper-game {
-  height: 100vh;
+  height: auto;
     background-color: var(--bg-main);
 }
 
